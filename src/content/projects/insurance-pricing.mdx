@@ -1,0 +1,22 @@
+---
+title: Insurance Pricing Simulation
+slug: insurance-pricing
+date: 2025-07-01
+date_label: Summer 2025
+tags: [Poisson–Gamma, Compound Poisson, Pure premium, VaR]
+headline_metric: $279M
+headline_label: Expected annual losses priced across six lines of business
+summary: Frequency–severity pricing for six lines, with compound Poisson aggregates, 95% and 99% VaR, and sensitivity tables.
+order: 3
+links:
+  workbook: https://docs.google.com/spreadsheets/d/1JJnPz8uHZ-TvYcPRvY0Ab9xG-KR4o_arEzNnq65KPb4/edit?usp=sharing
+---
+import Tldr from '../../components/Tldr.astro';
+
+<Tldr
+  question="What should six lines of business charge, and how much do the answers rest on the assumptions?"
+  built="Poisson frequency and Gamma severity by line, gross premium loadings, compound Poisson aggregates and one- and two-way sensitivities."
+  result="$278.9M of expected losses, 99% VaR $290.5M. A ±30% shift in Auto Liability frequency or severity moves its pure premium from $2,142 to $3,978."
+/>
+
+<p class="draft">Full write-up comes in Phase 4.</p>

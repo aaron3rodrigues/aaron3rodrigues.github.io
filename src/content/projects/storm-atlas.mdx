@@ -1,0 +1,28 @@
+---
+title: Storm Atlas — Connecticut Hurricane Risk
+slug: storm-atlas
+date: 2026-12-14
+date_label: December 2026
+tags: [Cat modeling, Monte Carlo, OEP/AEP, Reinsurance, Python]
+headline_metric: $2.0B
+headline_label: Insured wind loss if the 1938 hurricane hit Connecticut's homes today
+summary: An end-to-end catastrophe model for Connecticut homes, from exposure and wind field to 500,000 simulated years and an insurer's capital test.
+featured: true
+order: 1
+cover: ../../assets/projects/storm-atlas-replay-map.png
+cover_alt: Map of Connecticut's 169 towns shaded by modeled insured wind loss from a replay of the 1938 hurricane, heaviest east of the storm's track.
+links:
+  # TODO(aaron): rename the Lovable subdomain to storm-atlas-ct. Until then this link 404s.
+  live: https://storm-atlas-ct.lovable.app/
+  report: /projects/storm-atlas/ct-hurricane-risk-report.pdf
+  repo: https://github.com/aaron3rodrigues/ct-hurricane-risk
+---
+import Tldr from '../../components/Tldr.astro';
+
+<Tldr
+  question="What would the 1938 hurricane cost Connecticut home insurers today, and could a small insurer survive it?"
+  built="A wind-only catastrophe model: Census exposure, HURDAT2 wind fields, a damage curve, 9,261 events and 500,000 simulated years."
+  result="$2.0B insured loss for a 1938 replay. A made-up small insurer fails a 1-in-250 test until it buys reinsurance."
+/>
+
+<p class="draft">Full case study comes in Phase 3.</p>

@@ -1,0 +1,22 @@
+---
+title: Portfolio Risk & Return Analysis
+slug: portfolio-risk
+date: 2025-06-01
+date_label: Summer 2025
+tags: [CAPM regression, Beta, Sharpe, Treynor]
+headline_metric: 1.3%
+headline_label: Annual CAPM alpha, out of 1.9% active return over SPY
+summary: Ten securities over 120 months. Most of the portfolio's edge over SPY came from security selection, not extra market risk.
+order: 4
+links:
+  workbook: https://docs.google.com/spreadsheets/d/1x7KSA8oIRM7FZ_cpkeQx0OeAo7zmbT3E6_WuXXF5zUU/edit?usp=sharing
+---
+import Tldr from '../../components/Tldr.astro';
+
+<Tldr
+  question="Did a 10-stock portfolio beat SPY because of stock picks or because it took more market risk?"
+  built="A 120-month model of returns, beta, volatility, Sharpe, Treynor and drawdown, with CAPM regressions against SPY."
+  result="Return 14.9% vs 13.0%. Of the 1.9% active return, 1.3% is CAPM alpha and 0.6% comes from a 1.05 beta. Volatility 12.9%."
+/>
+
+<p class="draft">Full write-up comes in Phase 4.</p>

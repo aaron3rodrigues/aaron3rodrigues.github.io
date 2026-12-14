@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; pitch: string; stats: { value: string; label: string }[] }
+const { project, pitch, stats } = Astro.props;
+const d = project.data;
+---
+<section class="featured" aria-labelledby="featured-title">
+  <div class="text">
+    <p class="kicker">Flagship project · {d.date_label}</p>
+    <h2 id="featured-title">{d.title}</h2>
+    <p class="pitch">{pitch}</p>
+    <ul class="stats">
+      {stats.map((s) => <li><span class="v">{s.value}</span><span class="l">{s.label}</span></li>)}
+    </ul>
+    <div class="btn-row">
+      {d.links.live && <a class="btn btn-primary" href={d.links.live}>Open the model <span aria-hidden="true">↗</span></a>}
+      <a class="btn" href={`/projects/${d.slug}/`}>Read case study</a>
+    </div>
+  </div>
+  {d.cover && (
+    <figure class="shot">
+      <Image src={d.cover} alt={d.cover_alt ?? ''} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 40rem, 100vw" loading="eager" fetchpriority="high" />
+    </figure>
+  )}
+</section>
+<style>
+  .featured { display: grid; gap: var(--space-4) var(--space-5); grid-template-columns: 1fr; align-items: center; padding-block: var(--space-5); border-top: 4px solid var(--ink); }
+  @media (min-width: 60rem) { .featured { grid-template-columns: 5fr 7fr; } }
+  h2 { font-size: var(--step-3); }
+  .pitch { font-size: var(--step-1); line-height: 1.45; }
+  .stats { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); border-block: 1px solid var(--rule); padding-block: var(--space-3); }
+  .v { display: block; font-family: var(--font-display); font-stretch: 70%; font-weight: 850; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1; color: var(--signal); }
+  .l { display: block; font-size: var(--step--1); color: var(--ink-muted); margin-top: var(--space-1); }
+  .shot { margin: 0; border: 2px solid var(--ink); background: var(--paper-raised); }
+  .shot :global(img) { width: 100%; }
+</style>

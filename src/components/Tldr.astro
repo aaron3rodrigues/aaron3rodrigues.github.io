@@ -1,0 +1,19 @@
+---
+interface Props { question: string; built: string; result: string }
+const { question, built, result } = Astro.props;
+---
+<aside class="tldr" aria-label="Summary">
+  <dl>
+    <div><dt>Question</dt><dd>{question}</dd></div>
+    <div><dt>Built</dt><dd>{built}</dd></div>
+    <div><dt>Result</dt><dd>{result}</dd></div>
+  </dl>
+</aside>
+<style>
+  .tldr { border: 2px solid var(--ink); border-left: 0.6rem solid var(--signal); background: var(--paper-raised); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0 var(--space-5); max-width: 46rem; }
+  dl { margin: 0; display: grid; gap: var(--space-2); }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-3); }
+  dt { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--step--1); padding-top: 0.2rem; }
+  dd { margin: 0; }
+  @media (max-width: 30rem) { dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>
