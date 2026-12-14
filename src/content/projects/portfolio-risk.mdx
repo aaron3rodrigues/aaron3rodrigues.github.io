@@ -19,4 +19,46 @@ import Tldr from '../../components/Tldr.astro';
   result="Return 14.9% vs 13.0%. Of the 1.9% active return, 1.3% is CAPM alpha and 0.6% comes from a 1.05 beta. Volatility 12.9%."
 />
 
-<p class="draft">Full write-up comes in Phase 4.</p>
+## The question
+
+A portfolio that beats its benchmark has either picked better stocks or taken more market risk.
+CAPM separates the two.
+
+## Approach
+
+1. Ten large-cap holdings, weighted 8% to 14%, rebalanced monthly.
+2. 120 monthly returns, January 2014 to December 2023. Risk-free rate 2.4% a year.
+3. OLS regression of each stock's excess return on SPY's gives beta, alpha and R².
+4. Sharpe, Treynor, volatility, drawdown and each position's share of systematic risk.
+
+## Key results
+
+| Metric | Portfolio | SPY |
+|---|---:|---:|
+| Annual return | 14.9% | 13.0% |
+| Volatility | 12.9% | 11.9% |
+| Beta | 1.05 | 1.00 |
+| Sharpe ratio | 0.97 | 0.89 |
+| CAPM alpha | 1.3% | — |
+| R² | 94.0% | — |
+
+- Of the 1.9% active return, 1.3% is alpha. Only 0.6% comes from the extra beta.
+- Beta is significant at 95% confidence for all ten stocks.
+- Apple, NVIDIA and Microsoft carry 46% of the portfolio's systematic risk.
+- Diversification shows: portfolio volatility is 12.9%, below the ~15% weighted average of the holdings.
+
+## What I corrected
+
+- **Volatility.** I first reported 15.4%, a weighted average of the stocks' volatilities. That ignores diversification. The correct figure comes from the portfolio's own monthly series: 12.9%.
+- **The story.** An earlier summary said the edge came mostly from beta. The numbers say the opposite.
+
+## Limitations
+
+- Monthly returns are simulated, calibrated to the historical behavior of these stocks. They are not actual price history.
+- Drawdown is approximated as the worst month × √12, not a true peak-to-trough measure.
+- Ten large-cap stocks only. The result says nothing about smaller or non-US stocks.
+
+## What I'd do next
+
+1. Rerun on actual monthly prices for 2014–2023.
+2. Add a Fama–French three-factor regression to test whether the alpha is really size or value exposure.
