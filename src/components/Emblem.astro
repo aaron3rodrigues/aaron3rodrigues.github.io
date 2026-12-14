@@ -1,0 +1,26 @@
+---
+// Data Risk Lab seal: a return-period loss curve inside a ring. Decorative.
+---
+<svg class="emblem" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="seal-top" d="M 32 120 A 88 88 0 0 1 208 120" />
+    <path id="seal-bot" d="M 30 120 A 90 90 0 0 0 210 120" />
+  </defs>
+  <circle cx="120" cy="120" r="112" class="ring" stroke-width="4" />
+  <circle cx="120" cy="120" r="84" class="ring" stroke-width="1.5" />
+  <text class="t1"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">DATA RISK LAB</textPath></text>
+  <text class="t2"><textPath href="#seal-bot" startOffset="50%" text-anchor="middle">LOSS · RISK · CAPITAL</textPath></text>
+  <path d="M58 158 H182 M58 158 V78" class="axis" />
+  <path d="M58 150 H90 V148 H112 V142 H126 V128 H138 V112 H150 V96 H162 V84 H182" class="curve" />
+  <circle cx="138" cy="112" r="5" class="dot" />
+</svg>
+<style>
+  .emblem { width: 100%; max-width: 16rem; height: auto; }
+  .ring { fill: none; stroke: var(--ink); }
+  .axis { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .curve { fill: none; stroke: var(--signal); stroke-width: 5; }
+  .dot { fill: var(--ink); }
+  .t1, .t2 { font-family: var(--font-display); fill: var(--ink); }
+  .t1 { font-stretch: 80%; font-weight: 800; font-size: 19px; letter-spacing: 5px; }
+  .t2 { font-stretch: 80%; font-weight: 700; font-size: 13px; letter-spacing: 3px; }
+</style>
