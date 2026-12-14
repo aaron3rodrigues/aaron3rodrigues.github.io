@@ -10,7 +10,7 @@ import { site } from '../data/site';
       <p class="kicker">About</p>
       <h1>Aaron Rodrigues</h1>
       <p>I study Finance at Fairfield University's Dolan School of Business, with minors in Actuarial Science and Mathematics. I graduate in May 2027.</p>
-      <p class="todo">TODO(aaron): one or two sentences on why actuarial work.</p>
+      <p>I like problems where probability meets money: pricing insurance from loss distributions, and measuring how much capital a bad year takes.</p>
       <p>I sit SOA Exam P on January 25, 2027. My current project is Storm Atlas, a hurricane catastrophe model for Connecticut homes.</p>
       <p>I'm looking for actuarial analyst internships and full-time roles in P&amp;C, pricing or catastrophe risk.</p>
       <p><a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -30,7 +30,6 @@ import { site } from '../data/site';
   .about { display: grid; gap: var(--space-5); padding-block: var(--space-5); grid-template-columns: 1fr; }
   @media (min-width: 50rem) { .about { grid-template-columns: 1fr 18rem; } }
   .text p { font-size: var(--step-1); line-height: 1.5; }
-  .todo { background: #ffe9a8; color: #101a14; padding: 0.2rem 0.4rem; display: inline-block; }
   .side :global(.photo) { width: 100%; max-width: 18rem; border: 2px solid var(--ink); }
   dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); font-size: var(--step--1); }
   dt { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }

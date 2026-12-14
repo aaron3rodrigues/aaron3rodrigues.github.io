@@ -6,8 +6,7 @@ export const site = {
   email: 'aaron3rodrigues@gmail.com',
   github: 'https://github.com/aaron3rodrigues',
   source: 'https://github.com/aaron3rodrigues/aaron3rodrigues.github.io',
-  // Draft hero line, awaiting Aaron's sign-off.
-  positioning: 'I build catastrophe models and test whether insurers survive them.',
+  positioning: 'Finance student who builds catastrophe and pricing models from public data.',
   status: 'Exam P — Jan 2027 · Graduating May 2027',
   school: 'Fairfield University',
   degree: 'B.S. Finance, minors in Actuarial Science and Mathematics',

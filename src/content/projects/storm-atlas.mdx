@@ -12,8 +12,8 @@ order: 1
 cover: ../../assets/projects/storm-atlas/replay.jpg
 cover_alt: Storm Atlas 1938 replay view. Connecticut's 169 towns are shaded by modeled insured wind loss, darkest east of the red storm track. The panel reads $2.0 billion.
 links:
-  # TODO(aaron): rename the Lovable subdomain to storm-atlas-ct. Until then this link 404s.
-  live: https://storm-atlas-ct.lovable.app/
+  # Lovable's current address. Change it here if the subdomain is renamed.
+  live: https://claude-code-command-center.lovable.app/
   report: /projects/storm-atlas/ct-hurricane-risk-report.pdf
   repo: https://github.com/aaron3rodrigues/ct-hurricane-risk
 ---
@@ -138,7 +138,22 @@ A real insurer buys cover to a target return period, not to zero risk.
 
 ## How it was built
 
-{/* TODO(aaron): tools, what you validated by hand, what the AI got wrong and how you caught it. */}
-<p class="todo">TODO(aaron): tools used, what you validated by hand, and what the AI got wrong and how you caught it.</p>
+I built Storm Atlas with Claude Code, an AI coding assistant, in seven phases.
+I wrote the spec: the questions, the scope, the data sources and one rule.
+The rule: use only simple, published methods, and invent no data.
+Claude Code wrote the code. Each phase stopped at a checkpoint, and I approved it before the next began.
+The interactive version runs on Lovable. The code, tests and report are on GitHub.
+
+**Decisions I made at checkpoints**
+
+- **500,000 years, not 50,000.** At 50,000, the 1-in-250 loss moved ±14% between random seeds. At 500,000 it matches the exact formula.
+- **Test storm size.** I added a ±25% storm-radius run to the sensitivity tests.
+- **Accept the older decay coefficients.** The 2001 values could not be verified, so the model uses the 1995 set.
+
+**What the checks caught**
+
+- The first wind field dropped the Coriolis term. A check against Sandy showed inland gusts 20–45% too high.
+- The 52 tests check each formula against a hand-worked example. Some also check that the site's numbers match the model's.
+- Irene models near $0, but it paid $161 million in Connecticut. I kept that gap as a stated limit instead of tuning it away.
 
 The model code, notebooks and tests are on GitHub. The technical report has every number with its source.
