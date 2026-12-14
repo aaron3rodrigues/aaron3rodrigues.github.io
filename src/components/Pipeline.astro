@@ -1,0 +1,47 @@
+---
+// The Storm Atlas model as seven stages. Static SVG, built at compile time.
+const stages = [
+  { name: 'Exposure', how: 'Census ACS 2020–24, FHFA, NAHB', out: '846,545 insured homes · $249.3B' },
+  { name: 'Wind field', how: 'HURDAT2 track · Holland (1980)', out: 'Peak wind at every tract' },
+  { name: 'Damage curve', how: 'Emanuel (2011)', out: 'V_half 77.2 m/s · 2% deductible' },
+  { name: 'Event set and frequency', how: '147 storms × 9 shifts × 7 scales', out: '9,261 events · λ = 1.167 a year' },
+  { name: '500,000-year simulation', how: 'Poisson storm counts per year', out: 'Year loss table' },
+  { name: 'OEP / AEP and return periods', how: 'Exceedance curves, VaR, TVaR', out: 'AAL $35M · 1-in-250 $2.09B' },
+  { name: 'Insurer capital and reinsurance', how: 'Nutmeg Mutual ruin test', out: 'Ruin 0.42% vs 0.40% allowed' },
+];
+const W = 360, boxH = 74, gap = 22, pad = 2;
+const H = stages.length * boxH + (stages.length - 1) * gap + pad * 2;
+---
+<figure class="pipeline">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="pipe-title pipe-desc">
+    <title id="pipe-title">Storm Atlas model pipeline</title>
+    <desc id="pipe-desc">{stages.map((s, i) => `${i + 1}. ${s.name}: ${s.how}; ${s.out}.`).join(' ')}</desc>
+    {stages.map((s, i) => {
+      const y = pad + i * (boxH + gap);
+      const last = i === stages.length - 1;
+      return (
+        <g>
+          <rect x={pad} y={y} width={W - pad * 2} height={boxH} class={last ? 'box last' : 'box'} />
+          <text x="16" y={y + 25} class="n">{String(i + 1).padStart(2, '0')}</text>
+          <text x="44" y={y + 25} class="name">{s.name}</text>
+          <text x="44" y={y + 45} class="how">{s.how}</text>
+          <text x="44" y={y + 63} class="out">{s.out}</text>
+          {!last && <path d={`M${W / 2} ${y + boxH + 3} v${gap - 9} m-5 -6 l5 6 l5 -6`} class="arrow" />}
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>The model runs top to bottom. Each stage is one published method you can check by hand.</figcaption>
+</figure>
+<style>
+  .pipeline { margin: var(--space-4) 0; max-width: 26rem; }
+  svg { width: 100%; height: auto; }
+  .box { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 2; }
+  .last { stroke: var(--signal); stroke-width: 3; }
+  .n { font-family: var(--font-display); font-weight: 800; font-size: 13px; fill: var(--signal-ink); }
+  .name { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 17px; fill: var(--ink); }
+  .how { font-family: var(--font-text); font-size: 12.5px; fill: var(--ink-muted); }
+  .out { font-family: var(--font-display); font-stretch: 90%; font-weight: 600; font-size: 13px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .arrow { fill: none; stroke: var(--ink); stroke-width: 2; }
+  figcaption { font-size: var(--step--1); color: var(--ink-muted); margin-top: var(--space-2); }
+</style>
