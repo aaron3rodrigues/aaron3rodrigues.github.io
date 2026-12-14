@@ -14,7 +14,7 @@ const d = project.data;
       {stats.map((s) => <li><span class="v">{s.value}</span><span class="l">{s.label}</span></li>)}
     </ul>
     <div class="btn-row">
-      {d.links.live && <a class="btn btn-primary" href={d.links.live}>Open the model <span aria-hidden="true">↗</span></a>}
+      {d.links.live && <a class="btn btn-primary" href={d.links.live}>Open the model</a>}
       <a class="btn" href={`/projects/${d.slug}/`}>Read case study</a>
     </div>
   </div>
