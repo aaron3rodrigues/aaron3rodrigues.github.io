@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((p, i) => ({
+    params: { slug: p.data.slug },
+    props: { project: p, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+const { project, prev, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const linkLabels = { live: 'Open the live model', report: 'Technical report (PDF)', repo: 'Code on GitHub', workbook: 'Open the workbook' } as const;
+const links = (Object.keys(linkLabels) as (keyof typeof linkLabels)[]).filter((k) => d.links[k]).map((k) => ({ href: d.links[k]!, label: linkLabels[k], primary: k === 'live' || (k === 'workbook' && !d.links.live) }));
+---
+<Base title={d.title} description={`${d.headline_metric}: ${d.headline_label}. ${d.summary}`} ogImage={`/og/${d.slug}.png`} ogImageAlt={`${d.title}: ${d.headline_metric} ${d.headline_label}`}>
+  <article class="wrap">
+    <header class="head">
+      <p class="kicker"><a href="/projects/">Projects</a> · {d.date_label}</p>
+      <h1>{d.title}</h1>
+      <div class="headline">
+        <p class="metric">{d.headline_metric}</p>
+        <p class="metric-label">{d.headline_label}</p>
+      </div>
+      <ul class="tags" aria-label="Methods">{d.tags.map((t) => <li>{t}</li>)}</ul>
+      <div class="btn-row links">
+        {links.map((l) => <a class={l.primary ? 'btn btn-primary' : 'btn'} href={l.href}>{l.label}</a>)}
+      </div>
+    </header>
+    <div class="body"><Content /></div>
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`/projects/${prev.data.slug}/`}><span class="kicker">Previous</span>{prev.data.title}</a> : <span />}
+      {next ? <a class="next" href={`/projects/${next.data.slug}/`}><span class="kicker">Next</span>{next.data.title}</a> : <span />}
+    </nav>
+  </article>
+</Base>
+<style>
+  .head { padding-block: var(--space-5) 0; }
+  .head h1 { font-size: var(--step-3); max-width: 22ch; }
+  .headline { margin: var(--space-4) 0; }
+  .links { margin-top: var(--space-4); }
+  .body :global(.draft) { color: var(--ink-muted); font-style: italic; }
+  .body :global(.todo) { background: #ffe9a8; color: #101a14; padding: 0.2rem 0.4rem; }
+  .body :global(h2) { font-size: var(--step-2); margin-top: var(--space-6); padding-top: var(--space-3); border-top: 2px solid var(--ink); }
+  .body :global(ul), .body :global(ol) { max-width: var(--measure); padding-left: 1.2rem; }
+  .body :global(li) { margin-bottom: var(--space-2); }
+  .body :global(table) { border-collapse: collapse; width: 100%; max-width: 34rem; margin: var(--space-3) 0 var(--space-4); font-variant-numeric: tabular-nums; }
+  .body :global(th), .body :global(td) { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: left; }
+  .body :global(th) { font-family: var(--font-display); font-stretch: 85%; border-bottom: 2px solid var(--ink); }
+  .body :global(td:not(:first-child)), .body :global(th:not(:first-child)) { text-align: right; }
+  @media (max-width: 30rem) { .body :global(table) { font-size: var(--step--1); } .body :global(th), .body :global(td) { padding: 0.4rem 0.25rem; } }
+  .body :global(.split) { display: grid; gap: var(--space-4) var(--space-5); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 56rem) { .body :global(.split) { grid-template-columns: 24rem 1fr; } }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); border-top: 2px solid var(--ink); margin-top: var(--space-6); padding-top: var(--space-3); }
+  .pager a { text-decoration: none; font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: var(--step-1); line-height: 1.15; }
+  .pager a:hover { color: var(--signal-ink); }
+  .pager .kicker { display: block; }
+  .next { text-align: right; }
+</style>

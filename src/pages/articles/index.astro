@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+const articles = await getCollection('articles');
+---
+<Base title="Articles" description="Writing by Aaron Rodrigues: explanatory pieces that make technical arguments readable outside the field.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Articles</p>
+      <h1>Writing</h1>
+    </header>
+    {articles.map((a) => (
+      <article class="item">
+        <div>
+          <p class="kicker">{a.data.topic} · {a.data.venue}</p>
+          <h2><a href={a.data.url}>{a.data.title}</a></h2>
+          <p>{a.data.summary}</p>
+          <p><a href={a.data.url}>Read on {a.data.venue}</a></p>
+        </div>
+        {a.data.cover && <Image src={a.data.cover} alt={a.data.cover_alt ?? ''} widths={[320, 640]} sizes="(min-width: 45rem) 16rem, 100vw" />}
+      </article>
+    ))}
+  </div>
+</Base>
+<style>
+  .page-head { padding-block: var(--space-5) var(--space-3); }
+  .item { display: grid; gap: var(--space-4); grid-template-columns: 1fr; border-top: 4px solid var(--ink); padding-top: var(--space-3); }
+  @media (min-width: 45rem) { .item { grid-template-columns: 1fr 16rem; } }
+  h2 { font-size: var(--step-2); }
+  h2 a { text-decoration: none; }
+</style>

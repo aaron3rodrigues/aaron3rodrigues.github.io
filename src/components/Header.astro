@@ -1,0 +1,35 @@
+---
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/articles/', label: 'Articles' },
+  { href: '/about/', label: 'About' },
+  { href: '/resume.pdf', label: 'Résumé' },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <span class="flag" aria-hidden="true"></span>Aaron Rodrigues
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 2px solid var(--rule-strong); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-block: var(--space-3); }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-stretch: 70%; font-weight: 850; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; }
+  /* Hurricane warning flag: red square, black centre (as in Storm Atlas) */
+  .flag { width: 0.9rem; height: 0.9rem; background: var(--signal); position: relative; flex: none; }
+  .flag::after { content: ''; position: absolute; inset: 30%; background: var(--night); }
+  ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); list-style: none; margin: 0; padding: 0; }
+  nav a { display: inline-block; padding-block: 0.6rem; font-family: var(--font-display); font-stretch: 85%; font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
+  nav a:hover, nav a[aria-current='page'] { border-bottom-color: var(--signal); color: var(--ink); }
+</style>

@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Four models by Aaron Rodrigues, each with its headline result: a Connecticut hurricane cat model, insurance pricing, a SpaceX valuation and a portfolio risk study.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Projects</p>
+      <h1>Models, priced and tested</h1>
+      <p>Each project answers one question and shows the number. Workbooks, code and reports are linked.</p>
+    </header>
+    <div class="grid">
+      {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+    </div>
+  </div>
+</Base>
+<style>
+  .page-head { padding-block: var(--space-5) var(--space-4); }
+  .grid { display: grid; gap: var(--space-5) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+</style>

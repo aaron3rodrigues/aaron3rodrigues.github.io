@@ -1,0 +1,144 @@
+---
+title: Storm Atlas — Connecticut Hurricane Risk
+slug: storm-atlas
+date: 2026-12-14
+date_label: December 2026
+tags: [Cat modeling, Monte Carlo, OEP/AEP, Reinsurance, Python]
+headline_metric: $2.0B
+headline_label: Insured wind loss if the 1938 hurricane hit Connecticut's homes today
+summary: An end-to-end catastrophe model for Connecticut homes, from exposure and wind field to 500,000 simulated years and an insurer's capital test.
+featured: true
+order: 1
+cover: ../../assets/projects/storm-atlas/replay.jpg
+cover_alt: Storm Atlas 1938 replay view. Connecticut's 169 towns are shaded by modeled insured wind loss, darkest east of the red storm track. The panel reads $2.0 billion.
+links:
+  # TODO(aaron): rename the Lovable subdomain to storm-atlas-ct. Until then this link 404s.
+  live: https://storm-atlas-ct.lovable.app/
+  report: /projects/storm-atlas/ct-hurricane-risk-report.pdf
+  repo: https://github.com/aaron3rodrigues/ct-hurricane-risk
+---
+import Tldr from '../../components/Tldr.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import Shot from '../../components/Shot.astro';
+import replay from '../../assets/projects/storm-atlas/replay.jpg';
+import shift from '../../assets/projects/storm-atlas/shift-track.jpg';
+import rp from '../../assets/projects/storm-atlas/return-periods.jpg';
+import fail from '../../assets/projects/storm-atlas/survival-fail.jpg';
+import pass from '../../assets/projects/storm-atlas/survival-pass.jpg';
+import methods from '../../assets/projects/storm-atlas/methods.jpg';
+
+<Tldr
+  question="What would the 1938 hurricane cost Connecticut home insurers today? Could a small insurer survive it?"
+  built="A wind-only cat model: Census exposure, HURDAT2 wind fields, a damage curve, 9,261 events, 500,000 simulated years."
+  result="$2.0B insured loss for a 1938 replay. A small insurer fails a 1-in-250 test until it buys reinsurance."
+/>
+
+## The question
+
+In September 1938 a Category 3 hurricane came ashore in Connecticut between Bridgeport and New Haven.
+It killed between 564 and about 700 people.
+
+I asked two questions about that storm, using today's homes and today's insurance terms:
+
+1. What would it cost Connecticut home insurers?
+2. What capital and reinsurance does a small insurer need to survive storms like it?
+
+## Approach
+
+A catastrophe model has four parts: exposure, hazard, vulnerability and financial terms.
+I built each one from public data and one published method.
+Then I ran the 1938 storm through it, and 500,000 simulated years after that.
+
+<div class="split">
+<Pipeline />
+<div>
+
+**Scope.** Owner-occupied homes in 1–4 unit buildings, all 169 towns. Wind damage to the structure only. 2024 dollars.
+
+**Exposure.** 900,580 homes from the 2020–24 American Community Survey. 846,545 are insured. Rebuild cost is $204 per square foot.
+
+**Hazard.** Each storm's HURDAT2 track drives a Holland wind profile. Over land, wind decays by Kaplan & DeMaria (1995).
+
+**Event set.** 147 real storms since 1900, each shifted east–west 9 ways and scaled 7 ways. Storms arrive 1.167 times a year.
+
+**Financial terms.** A 2% hurricane deductible on every home.
+
+</div>
+</div>
+
+<Shot src={methods} alt="Storm Atlas Methods view listing six methods: exposure, wind field, damage, event set and frequency, simulation and risk metrics, capital and reinsurance." caption="Methods. Each of the six pieces opens to its equation and a worked example with the model's numbers." />
+
+## Key results
+
+| Result | Value |
+|---|---:|
+| 1938 replay, insured loss | $2.03 billion |
+| 1938 replay, damage to insured homes | $5.97 billion |
+| Towns with insured loss | 105 of 169 |
+| Worst track position (70 km west) | $6.06 billion |
+| Average annual loss | $35 million |
+| 1-in-100 year loss (OEP) | $95 million |
+| 1-in-250 year loss (OEP) | $2.09 billion |
+| 1-in-500 year loss (OEP) | $6.26 billion |
+
+<Shot src={replay} alt="Storm Atlas 1938 replay map. Towns east of the red track line are shaded dark orange to red; towns west of it are pale." caption="1938 replay. Losses fall east of the track, where the storm's forward speed adds to its winds. The deductible keeps 66% of the damage with homeowners." />
+
+<Shot src={shift} alt="Storm Atlas Shift the track view with the track moved 70 km west. Most of Connecticut is now shaded dark red." caption="Shift the track. Moving the 1938 track 70 km west puts more of the state on the strong side: $6.1 billion, three times the real track." />
+
+The return-period curve is flat, then steep.
+Most simulated years cost nothing. Past the 1-in-100 year, losses climb fast.
+The 1-in-250 year loss is about 22 times the 1-in-100.
+The tail is mostly versions of two storms: 1938 and Carol (1954).
+
+<Shot src={rp} alt="Storm Atlas return-period chart. Insured loss stays near zero up to the 100-year return period, then rises in steps to over $20 billion at 10,000 years." caption="Return periods. OEP (worst storm in a year) and AEP (year total) nearly coincide: two damaging hurricanes in one Connecticut year are very rare." />
+
+## The survival lab, in plain terms
+
+Nutmeg Mutual is a made-up insurer. It covers 5% of each town's insured homes: 42,327 homes and $87.3 million of premium.
+Its surplus equals one year's premium.
+
+The test: the insurer may be ruined in at most 0.4% of years. That is a 1-in-250 standard.
+
+Without reinsurance, Nutmeg is ruined in 0.42% of simulated years, about 1 in 236. It fails.
+Its 1-in-250 hurricane loss is $104.5 million. It can absorb $99.4 million: surplus plus hurricane premium after expenses.
+
+The gap is about $5 million. Reinsurance closes it.
+The fix is a $6 million layer above a $10 million retention. It costs about $0.11 million a year. Ruin drops to 0.39%.
+
+<Shot src={fail} alt="Storm Atlas Survival lab with no reinsurance. Red text reads: Nutmeg fails, ruin in 0.42% of years, about 1 in 236. The 1-in-250 loss bar extends past the capacity bar." caption="No reinsurance: the 1-in-250 loss ($105M) breaks through what Nutmeg can absorb ($99.4M)." />
+
+<Shot src={pass} alt="Storm Atlas Survival lab with a $10 million reinsurance limit. Text reads: Nutmeg passes, ruin in 0.39% of years, about 1 in 259." caption="With a $10M layer above $10M, the net 1-in-250 loss drops to $94.5M and Nutmeg passes." />
+
+Reinsurance never takes ruin to zero.
+The worst simulated storms cost Nutmeg up to about $1 billion. Even $400 million of cover leaves 0.12%.
+A real insurer buys cover to a target return period, not to zero risk.
+
+## What I corrected
+
+- **Dropped a term, then put it back.** My first wind field left out the Coriolis term. Checked against Sandy, inland gusts came out 20–45% too high. With the term restored, they fell about 10 mph.
+- **Swapped coefficients I couldn't verify.** I planned to use 2001 New England decay coefficients. I could not verify the published values. I used the verifiable 1995 set and tested decay in the sensitivity runs.
+- **Checked the wind against 1938.** At four of five weather stations, modeled sustained winds land within about 12 mph of observed.
+
+## Limitations
+
+- **Wind only.** No storm surge, rain or river flooding. In 1938 the storm tide reached 14 to 18 feet on much of the coast.
+- **One damage curve for every home.** Its key parameter moves the 1-in-250 loss from $0.36B to $2.8B.
+- **Moderate storms model near $0.** Gloria, Bob, Irene and Sandy all do. Irene actually paid $161 million in Connecticut, mostly from trees, power loss and flood.
+- **History, nudged.** Every simulated storm is a shifted or rescaled real storm since 1900.
+- **Owner-occupied homes only.** No renters, condos, businesses or infrastructure.
+- **No demand surge, no loss adjustment expense, no climate trend.**
+- **Weak validation.** No Connecticut-only insured loss is published for 1938, Carol, Gloria or Bob.
+
+## What I'd do next
+
+1. Apply the hurricane deductible only when a storm meets the policy trigger.
+2. Add tree-fall and power-loss claims, the gap Irene exposes.
+3. Add a storm surge layer for the shoreline towns.
+4. Calibrate the damage curve to Connecticut claims data, if an insurer shares it.
+
+## How it was built
+
+{/* TODO(aaron): tools, what you validated by hand, what the AI got wrong and how you caught it. */}
+<p class="todo">TODO(aaron): tools used, what you validated by hand, and what the AI got wrong and how you caught it.</p>
+
+The model code, notebooks and tests are on GitHub. The technical report has every number with its source.

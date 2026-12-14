@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import headshot from '../assets/headshot.jpg';
+import { site } from '../data/site';
+---
+<Base title="About" description="Aaron Rodrigues: Finance student at Fairfield University with minors in Actuarial Science and Mathematics, sitting SOA Exam P in January 2027. Seeking actuarial internships and full-time roles.">
+  <div class="wrap about">
+    <div class="text">
+      <p class="kicker">About</p>
+      <h1>Aaron Rodrigues</h1>
+      <p>I study Finance at Fairfield University's Dolan School of Business, with minors in Actuarial Science and Mathematics. I graduate in May 2027.</p>
+      <p class="todo">TODO(aaron): one or two sentences on why actuarial work.</p>
+      <p>I sit SOA Exam P on January 25, 2027. My current project is Storm Atlas, a hurricane catastrophe model for Connecticut homes.</p>
+      <p>I'm looking for actuarial analyst internships and full-time roles in P&amp;C, pricing or catastrophe risk.</p>
+      <p><a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <aside class="side">
+      <Image src={headshot} alt="Portrait of Aaron Rodrigues" widths={[280, 420, 560]} sizes="(min-width: 50rem) 18rem, 60vw" class="photo" />
+      <dl>
+        <div><dt>Education</dt><dd>{site.degree}, {site.school}. GPA 3.50. Dean's List (3 semesters). Expected May 2027.</dd></div>
+        <div><dt>Exams</dt><dd>SOA Exam P, January 2027. FM next.</dd></div>
+        <div><dt>Coursework</dt><dd>Risk Management &amp; Insurance, Actuarial Problem Solving, Probability Theory, Principles of Investment.</dd></div>
+        <div><dt>Activities</dt><dd>Finance Club analyst member. Student Investment Portfolio manager (top 3 of 30+). Math Club peer mentor.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</Base>
+<style>
+  .about { display: grid; gap: var(--space-5); padding-block: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 50rem) { .about { grid-template-columns: 1fr 18rem; } }
+  .text p { font-size: var(--step-1); line-height: 1.5; }
+  .todo { background: #ffe9a8; color: #101a14; padding: 0.2rem 0.4rem; display: inline-block; }
+  .side :global(.photo) { width: 100%; max-width: 18rem; border: 2px solid var(--ink); }
+  dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); font-size: var(--step--1); }
+  dt { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  dd { margin: 0; }
+</style>

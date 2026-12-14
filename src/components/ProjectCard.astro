@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
+const { project, headingLevel = 'h3' } = Astro.props;
+const d = project.data;
+const H = headingLevel;
+---
+<article class="card">
+  <p class="kicker">{d.date_label}</p>
+  <H class="title"><a href={`/projects/${d.slug}/`}>{d.title}</a></H>
+  <p class="metric">{d.headline_metric}</p>
+  <p class="metric-label">{d.headline_label}</p>
+  <p class="summary">{d.summary}</p>
+  <ul class="tags" aria-label="Methods">{d.tags.map((t) => <li>{t}</li>)}</ul>
+</article>
+<style>
+  .card { position: relative; display: flex; flex-direction: column; border-top: 4px solid var(--ink); padding-top: var(--space-3); }
+  .title { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .title a { text-decoration: none; }
+  /* Whole card is the link target; the title link carries the name. */
+  .title a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover .title a { text-decoration: underline; text-decoration-color: var(--signal); }
+  .summary { margin: var(--space-3) 0; flex: 1; }
+</style>

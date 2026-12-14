@@ -1,0 +1,65 @@
+---
+title: Insurance Pricing Simulation
+slug: insurance-pricing
+date: 2025-07-01
+date_label: Summer 2025
+tags: [Poisson–Gamma, Compound Poisson, Pure premium, VaR]
+headline_metric: $279M
+headline_label: Expected annual losses priced across six lines of business
+summary: Frequency–severity pricing for six lines, with compound Poisson aggregates, 95% and 99% VaR, and sensitivity tables.
+order: 3
+links:
+  workbook: https://docs.google.com/spreadsheets/d/1JJnPz8uHZ-TvYcPRvY0Ab9xG-KR4o_arEzNnq65KPb4/edit?usp=sharing
+---
+import Tldr from '../../components/Tldr.astro';
+
+<Tldr
+  question="What should six lines of business charge, and how much do the answers rest on the assumptions?"
+  built="Poisson frequency and Gamma severity by line, gross premium loadings, compound Poisson aggregates and sensitivity tables."
+  result="$278.9M of expected losses, 99% VaR $290.5M. A ±30% shift in Auto Liability frequency or severity moves its pure premium from $2,142 to $3,978."
+/>
+
+## The question
+
+An insurer writing six lines needs a price for each and a view of its bad year.
+I built both from a frequency–severity model on an assumed book of business.
+
+## Approach
+
+1. **Frequency.** Claim counts per policy follow Poisson(λ).
+2. **Severity.** Claim size follows Gamma(α, θ), which is right-skewed like real losses.
+3. **Pure premium** = λ × E[X], the expected loss per policy per year.
+4. **Gross premium** = (pure premium + fixed expense) ÷ (1 − variable expense − commission − profit).
+5. **Aggregate loss.** Compound Poisson for each line, approximated as Normal for 95% and 99% VaR.
+6. **Sensitivity.** One-way and two-way tables on Auto Liability.
+
+## Key results
+
+| Line | Pure premium | Gross premium | Combined ratio |
+|---|---:|---:|---:|
+| Auto Liability | $3,060 | $4,140 | 95.0% |
+| Homeowners | $3,840 | $5,000 | 95.0% |
+| Workers Comp | $13,750 | $18,197 | 94.0% |
+| Commercial Property | $6,125 | $8,327 | 95.0% |
+| Health (Major Med) | $8,160 | $10,506 | 96.0% |
+| Professional Liability | $13,000 | $18,333 | 93.0% |
+
+- Total book: $278.9M expected loss, 95% VaR $287.1M, 99% VaR $290.5M.
+- A ±30% shift in Auto Liability frequency or severity moves pure premium from $2,142 to $3,978.
+- Pure premium is linear in both, so the two one-way rows match exactly.
+- Loss ratios barely move under severity shocks: 0.1 to 0.6 points across ±20%.
+
+## What I corrected
+
+- **Combined ratio.** The expense ratio is now computed from its own parts: variable expense, commission and fixed expense over premium. It is no longer backed out, so the combined ratio is a real check.
+
+## Limitations
+
+- The book and its parameters are assumptions, not company data.
+- Total-book VaR assumes the six lines are independent. Real lines are correlated, so the true tail is wider.
+- The Normal approximation understates skew for small, heavy-tailed lines like Professional Liability.
+
+## What I'd do next
+
+1. Simulate the aggregate directly instead of using the Normal approximation, and compare the 99% tails.
+2. Add a correlation between lines and measure the diversification benefit.

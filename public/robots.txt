@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aaron3rodrigues.github.io/sitemap-index.xml

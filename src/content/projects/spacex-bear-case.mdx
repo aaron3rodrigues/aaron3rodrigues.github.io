@@ -1,0 +1,70 @@
+---
+title: SpaceX IPO Bear-Case Valuation
+slug: spacex-bear-case
+date: 2026-05-01
+date_label: Spring 2026
+tags: [Scenario DCF, Trading comps, Monte Carlo, COSO ERM]
+headline_metric: $12
+headline_label: Base-case value per share, against a $135 IPO price
+summary: A six-tab valuation built from the S-1. Every DCF scenario and all 1,000 Monte Carlo runs land below the offer price.
+order: 2
+links:
+  workbook: https://docs.google.com/spreadsheets/d/1wHfZtVq9lOeMBKxnjeBYF5eJyDMQ9Lztr3IZNC8WWrY/edit?usp=sharing
+---
+import Tldr from '../../components/Tldr.astro';
+
+<Tldr
+  question="Did fundamentals support SpaceX's $1.75T IPO valuation at $135 a share?"
+  built="A six-tab Excel model from the S-1: scenario DCF, trading comps, a 1,000-run Monte Carlo and a COSO ERM risk register."
+  result="No. A Starlink-only DCF implies $2–$57 a share, $12 in the base case. Verdict: do not buy at $135."
+/>
+
+## The question
+
+SpaceX priced its IPO at $135 a share, a $1.75 trillion valuation.
+That is 94 times 2025 revenue and 266 times EBITDA.
+I tested whether any reasonable forecast supports that price.
+
+## Approach
+
+1. **S-1 dashboard.** Segment revenue and profit from the filing (SEC EDGAR, May 2026).
+2. **Trading comps.** SpaceX's multiples against Tesla, Nvidia, Amazon, Netflix, Palantir and Salesforce at their peaks.
+3. **Starlink DCF.** Starlink is the only profitable segment. I valued it alone under bear, base and bull assumptions.
+4. **Monte Carlo.** 1,000 simulated fair values per share.
+5. **ERM risk register.** Risks scored on a COSO framework.
+
+## Key results
+
+| Method | Implied value per share |
+|---|---:|
+| Starlink DCF, bear | $2 |
+| Starlink DCF, base | $11.67 |
+| Starlink DCF, bull | $57 |
+| Average large-cap tech, 15× revenue | $21.61 |
+| Netflix EBITDA multiple, 35× | $17.78 |
+| Nvidia peak revenue multiple, 40× | $57.62 |
+| Monte Carlo median | ~$6 |
+| IPO price | $135 |
+
+- All 1,000 Monte Carlo outcomes fall below $135. The 99th percentile is about $30.
+- Even at Nvidia's 2024 peak multiple, the price is 57% below the offer.
+- Starlink earned $4.4B of operating profit in 2025. The Space segment lost $657M and the AI segment lost $6.35B.
+- Starlink revenue per user fell from $99 a month (2023) to an annualized $66 (Q1 2026).
+
+The base DCF assumes 35% revenue growth for five years, 55% EBITDA margins and a 12% discount rate.
+The bull case grants 50% growth, 63% margins and 10%, and still misses by 57%.
+
+## What I corrected
+
+- **Share count.** Every per-share figure now uses 12,963 million implied shares, which is $1.75T divided by $135.
+
+## Limitations
+
+- Starlink alone carries the valuation. The model gives no value to future Space or AI profits.
+- Peer multiples are approximate peak or IPO-era values, for context only.
+- Segment allocation of equity value (85–95% to Starlink) is my assumption.
+
+## What I'd do next
+
+1. Value the Space segment with a launch-cadence model instead of setting it to zero.
+2. Rerun the DCF once SpaceX reports its first quarter as a public company.

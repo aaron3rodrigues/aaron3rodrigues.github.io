@@ -1,0 +1,73 @@
+/* Design tokens, matched to the live Storm Atlas app (Lovable build, audited 14 Dec 2026).
+   The app defines its palette in OKLCH; hex values here are the sRGB conversions.
+   Retheme the whole site from this file. */
+@font-face {
+  font-family: 'Archivo SA';
+  src: url('/fonts/archivo-wdth.woff2') format('woff2');
+  font-weight: 400 850;
+  font-stretch: 62% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif SA';
+  src: url('/fonts/source-serif-4-opsz.woff2') format('woff2');
+  font-weight: 400 650;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Paper and ink: Storm Atlas --storm-paper / --foreground */
+  --paper: #f3f0e6;          /* oklch(95.5% .014 91) */
+  --paper-raised: #faf7f0;   /* --card, oklch(97.7% .01 91) */
+  --ink: #101a14;            /* oklch(20.5% .018 157) */
+  --ink-muted: #4b5d55;      /* --muted-foreground, oklch(46% .025 165) */
+  --rule: #c8c4b7;           /* --border, oklch(82% .018 91) */
+  --rule-strong: var(--ink);
+
+  /* The signal: hurricane-warning red. Headline numbers, links, focus. */
+  --signal: #d32d17;         /* --storm-signal, oklch(56.5% .205 31). 4.4:1 on paper: large text only */
+  --signal-ink: #b3220f;     /* darker red for small text on paper */
+  --night: #061d24;          /* --storm-night, the app's sidebar */
+  --sea: #1e514d;            /* --storm-sea */
+
+  --on-signal: #ffffff;      /* 5.05:1 on --signal */
+  --focus: 3px solid var(--signal-ink);
+
+  --font-display: 'Archivo SA', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Source Serif SA', 'Iowan Old Style', Charter, Georgia, serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  --step-4: clamp(2.75rem, 1.6rem + 6vw, 5.5rem);
+  --metric: clamp(2.5rem, 1.8rem + 3.5vw, 4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --measure: 38rem;
+  --page: 72rem;
+  --radius: 0.3rem;          /* --radius in the app */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Storm Atlas .dark theme: night background, paper text */
+    --paper: #061d24;
+    --paper-raised: #0f2b33;  /* --storm-night-raised, oklch(27% .038 220) */
+    --ink: #f3f0e6;
+    --ink-muted: #b4c3bf;
+    --rule: #34474c;          /* oklch(42% .025 213) */
+    --signal: #fc5c24;        /* --storm-signal-bright */
+    --signal-ink: #ff7a4a;
+    --on-signal: #061d24;     /* 5.54:1 on bright signal */
+  }
+}

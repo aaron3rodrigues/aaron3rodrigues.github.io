@@ -1,0 +1,22 @@
+---
+import { skills } from '../data/site';
+---
+<section class="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="kicker">Skills used in these projects</h2>
+  <dl>
+    {skills.map((g) => (
+      <div>
+        <dt>{g.group}</dt>
+        <dd><ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul></dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<style>
+  .skills { padding-block: var(--space-5) 0; border-top: 4px solid var(--ink); margin-top: var(--space-5); }
+  dl { margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); }
+  dl > div { display: grid; grid-template-columns: 1fr; gap: var(--space-1); }
+  @media (min-width: 45rem) { dl > div { grid-template-columns: 9rem 1fr; gap: var(--space-3); } }
+  dt { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: var(--step-1); }
+  dd { margin: 0; }
+</style>
